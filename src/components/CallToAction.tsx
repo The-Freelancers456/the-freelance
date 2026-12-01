@@ -2,17 +2,36 @@ import React, { useState } from 'react'
 import { brandConfig } from '../data/siteData'
 import { MessageSquare, Mail, Phone, Send, Sparkles, CheckCircle2, ArrowRight, Linkedin } from 'lucide-react'
 import { useMagnetic } from '../hooks/useMagnetic'
+import { API_URL } from '../lib/api'
 
 export const CallToAction: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [saveStatus, setSaveStatus] = useState<'saving' | 'saved' | 'failed'>('saving')
+  const [whatsappLink, setWhatsappLink] = useState('')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    category: 'Final-Year Project',
+    category: 'Final-Year Academic Project',
     description: '',
   })
   const startBtnRef = useMagnetic<HTMLButtonElement>(0.3)
+
+  const saveInquiry = async () => {
+    setSaveStatus('saving')
+    try {
+      if (!API_URL) throw new Error('VITE_API_URL is not set')
+      const res = await fetch(`${API_URL}/api/inquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+        keepalive: true, // finish sending even if the visitor leaves the page
+      })
+      setSaveStatus(res.ok ? 'saved' : 'failed')
+    } catch {
+      setSaveStatus('failed')
+    }
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -25,8 +44,12 @@ export const CallToAction: React.FC = () => {
       formData.description
     )}`
 
-    window.open(`https://wa.me/919080234590?text=${text}`, '_blank')
+    const url = `https://wa.me/919080234590?text=${text}`
+    // Open WhatsApp right away; browsers block pop-ups opened after a network wait
+    window.open(url, '_blank')
+    setWhatsappLink(url)
     setFormSubmitted(true)
+    saveInquiry()
   }
 
   return (
@@ -144,10 +167,24 @@ export const CallToAction: React.FC = () => {
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h4 className="text-lg font-bold text-white">Opening WhatsApp...</h4>
-                  <p className="text-xs sm:text-sm text-slate-300">
-                    Your project details have been formatted. A WhatsApp chat is launching to connect you directly with our engineering team.
+                  <h4 className="text-lg font-bold text-white">
+                    {saveStatus === 'saving' && 'Sending your details...'}
+                    {saveStatus === 'saved' && 'Details received!'}
+                    {saveStatus === 'failed' && 'Please send your details on WhatsApp'}
+                  </h4>
+                  <p aria-live="polite" className="text-xs sm:text-sm text-slate-300">
+                    {saveStatus === 'failed'
+                      ? 'We could not save your details on our server. Press Send in WhatsApp so our team receives them.'
+                      : 'You can also press Send in the WhatsApp chat to talk with our engineering team directly.'}
                   </p>
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm font-semibold text-emerald-400 underline"
+                  >
+                    Open WhatsApp
+                  </a>
                   <button
                     onClick={() => setFormSubmitted(false)}
                     className="text-xs text-brand-cyan underline"
@@ -165,6 +202,7 @@ export const CallToAction: React.FC = () => {
                       type="text"
                       required
                       placeholder="e.g. Rahul Sharma / Final Year Team"
+                      maxLength={120}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors text-sm"
@@ -180,6 +218,7 @@ export const CallToAction: React.FC = () => {
                         type="email"
                         required
                         placeholder="you@domain.com"
+                        maxLength={200}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors text-sm"
@@ -193,6 +232,7 @@ export const CallToAction: React.FC = () => {
                         type="tel"
                         required
                         placeholder="e.g. 9876543210"
+                        maxLength={30}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors text-sm"
@@ -226,6 +266,7 @@ export const CallToAction: React.FC = () => {
                       rows={3}
                       required
                       placeholder="Tell us about the project idea, required features, or submission deadlines..."
+                      maxLength={3000}
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange transition-colors text-sm resize-none"
