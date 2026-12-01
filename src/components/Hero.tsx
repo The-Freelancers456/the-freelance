@@ -19,10 +19,14 @@ export const Hero: React.FC = () => {
     let width = (canvas.width = window.innerWidth)
     let height = (canvas.height = window.innerHeight)
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
     const handleResize = () => {
       if (!canvas) return
       width = canvas.width = window.innerWidth
       height = canvas.height = window.innerHeight
+      // Resizing clears the canvas, so redraw the static frame
+      if (reduceMotion) render()
     }
 
     window.addEventListener('resize', handleResize)
@@ -80,7 +84,7 @@ export const Hero: React.FC = () => {
         ctx.fill()
       })
 
-      animationFrameId = requestAnimationFrame(render)
+      if (!reduceMotion) animationFrameId = requestAnimationFrame(render)
     }
 
     render()
@@ -109,7 +113,7 @@ export const Hero: React.FC = () => {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         {/* Brand Identity Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-850/90 border border-brand-cyan/25 shadow-sm mb-8 backdrop-blur-md">
+        <div data-hero className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-850/90 border border-brand-cyan/25 shadow-sm mb-8 backdrop-blur-md">
           <div className="w-2 h-2 rounded-full bg-brand-orange animate-ping" />
           <span className="text-xs sm:text-sm font-mono tracking-wider text-slate-300 uppercase">
             Creative Technology & Research Studio
@@ -118,7 +122,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Central Logo Feature Showcase */}
-        <div className="relative mb-8 group">
+        <div data-hero className="relative mb-8 group">
           <div className="absolute -inset-4 bg-gradient-to-r from-brand-orange/20 via-brand-cyan/20 to-brand-orange/20 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
           <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-3xl p-3 bg-gradient-to-b from-navy-800 to-navy-900 border border-brand-cyan/30 shadow-2xl flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
             <img
@@ -134,18 +138,18 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Main Headline */}
-        <h1 className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white max-w-5xl leading-[1.05] sm:leading-[1.05] mb-6">
+        <h1 data-hero className="font-editorial text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white max-w-5xl leading-[1.05] sm:leading-[1.05] mb-6">
           WE TURN IDEAS <br className="hidden sm:inline" />
           <span className="text-gradient-cyan-orange">INTO REALITY.</span>
         </h1>
 
         {/* Supporting Editorial Paragraph */}
-        <p className="max-w-3xl text-slate-300 text-base sm:text-lg md:text-xl font-normal leading-relaxed mb-10 text-balance">
+        <p data-hero className="max-w-3xl text-slate-300 text-base sm:text-lg md:text-xl font-normal leading-relaxed mb-10 text-balance">
           From innovative concepts to fully developed technology solutions, we help transform ideas into impactful digital experiences.
         </p>
 
         {/* Interactive Action CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full sm:w-auto mb-16">
+        <div data-hero className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full sm:w-auto mb-16">
           {/* Primary CTA */}
           <a
             ref={exploreBtnRef}
@@ -168,7 +172,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Target Audience Pills Strip */}
-        <div className="w-full max-w-4xl pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-slate-300 font-mono">
+        <div data-hero className="w-full max-w-4xl pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-slate-300 font-mono">
           <span className="text-slate-400 font-medium mr-1 uppercase text-[11px] tracking-wider">
             Tailored For:
           </span>
@@ -195,7 +199,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Scroll Indicator */}
-        <div className="mt-14 flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
+        <div data-hero className="mt-14 flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
           <a
             href="#about"
             aria-label="Scroll to About section"

@@ -142,7 +142,7 @@ export const Navigation: React.FC = () => {
 
       {/* Mobile Full-Screen Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-navy-950/95 border-b border-navy-border backdrop-blur-xl p-6 shadow-2xl transition-all duration-300 animate-in fade-in slide-in-from-top-4">
+        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-navy-950/95 border-b border-navy-border backdrop-blur-xl p-6 shadow-2xl animate-slide-down">
           <div className="flex flex-col space-y-4">
             <div className="pb-3 border-b border-white/10 flex items-center justify-between">
               <span className="text-xs uppercase font-mono text-brand-orange flex items-center gap-1.5">

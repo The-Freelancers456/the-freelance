@@ -26,7 +26,7 @@ export const FeaturedProjects: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-20">
+        <div data-reveal className="max-w-3xl mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-850/80 border border-brand-orange/30 text-brand-orange text-xs font-mono uppercase tracking-widest mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             Verified Case Studies
@@ -42,7 +42,7 @@ export const FeaturedProjects: React.FC = () => {
 
         {/* Project 1 Case Study */}
         {featuredProjects[0] && (
-          <div className="mb-24 rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-brand-orange/30 shadow-2xl relative overflow-hidden group">
+          <div data-reveal className="mb-24 rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-brand-orange/30 shadow-2xl relative overflow-hidden group">
             {/* Top ambient tag */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
               <div className="flex items-center gap-3">
@@ -254,7 +254,7 @@ export const FeaturedProjects: React.FC = () => {
 
         {/* Project 2 Case Study */}
         {featuredProjects[1] && (
-          <div className="mb-24 rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-brand-cyan/30 shadow-2xl relative overflow-hidden group">
+          <div data-reveal className="mb-24 rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-brand-cyan/30 shadow-2xl relative overflow-hidden group">
             {/* Top ambient tag */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
               <div className="flex items-center gap-3">
@@ -450,7 +450,7 @@ export const FeaturedProjects: React.FC = () => {
 
         {/* Project 3 Case Study: College Engineering Project */}
         {featuredProjects[2] && (
-          <div className="rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-brand-orange/30 shadow-2xl relative overflow-hidden group">
+          <div data-reveal className="rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-brand-orange/30 shadow-2xl relative overflow-hidden group">
             {/* Top ambient tag */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
               <div className="flex items-center gap-3">
@@ -649,8 +649,8 @@ export const FeaturedProjects: React.FC = () => {
 
       {/* Case Study Modal Deep-Dive */}
       {activeCaseStudy && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md animate-in fade-in">
-          <div className="relative w-full max-w-3xl rounded-3xl bg-navy-900 border border-brand-cyan/30 p-6 sm:p-10 shadow-2xl overflow-y-auto max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md animate-fade-in">
+          <div className="animate-pop-in relative w-full max-w-3xl rounded-3xl bg-navy-900 border border-brand-cyan/30 p-6 sm:p-10 shadow-2xl overflow-y-auto max-h-[90vh]">
             <button
               onClick={() => setActiveCaseStudy(null)}
               className="absolute top-6 right-6 p-2 rounded-full bg-navy-800 text-slate-400 hover:text-white hover:bg-navy-750 transition-colors"

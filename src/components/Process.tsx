@@ -10,7 +10,7 @@ export const Process: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-20">
+        <div data-reveal className="max-w-3xl mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-850 border border-brand-cyan/30 text-brand-cyan text-xs font-mono uppercase tracking-widest mb-4">
             <Workflow className="w-3.5 h-3.5 text-brand-orange" />
             Engineering Lifecycle
@@ -25,9 +25,13 @@ export const Process: React.FC = () => {
         </div>
 
         {/* Timeline Process Flow */}
-        <div className="relative">
+        <div data-timeline className="relative">
           {/* Central Connecting Line for Desktop */}
           <div className="hidden lg:block absolute left-1/2 top-8 bottom-8 w-0.5 -translate-x-1/2 bg-gradient-to-b from-brand-orange via-brand-cyan to-brand-orange opacity-25" />
+          <div
+            data-timeline-fill
+            className="hidden lg:block absolute left-[calc(50%-1px)] top-8 bottom-8 w-0.5 origin-top bg-gradient-to-b from-brand-orange via-brand-cyan to-brand-orange"
+          />
 
           <div className="space-y-12 lg:space-y-16">
             {developmentProcess.map((step, index) => {
@@ -41,7 +45,9 @@ export const Process: React.FC = () => {
                   }`}
                 >
                   {/* Timeline Badge in Center for Desktop */}
-                  <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-navy-900 border-2 border-brand-orange shadow-orange-glow items-center justify-center z-20">
+                  <div
+                    data-timeline-step
+                    className="transition-[border-color,box-shadow,background-color] duration-500 data-[active=false]:border-white/20 data-[active=false]:shadow-none hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-navy-900 border-2 border-brand-orange shadow-orange-glow items-center justify-center z-20">
                     <span className="font-mono text-xs font-bold text-white">
                       {step.number}
                     </span>
@@ -49,7 +55,7 @@ export const Process: React.FC = () => {
 
                   {/* Content Card */}
                   <div className={`w-full lg:w-1/2 ${isEven ? 'lg:pl-16' : 'lg:pr-16'}`}>
-                    <div className="p-8 rounded-3xl bg-gradient-to-b from-navy-850 to-navy-900 border border-white/10 hover:border-brand-orange/40 transition-all duration-300 shadow-xl group hover:-translate-y-1">
+                    <div data-reveal className="p-8 rounded-3xl bg-gradient-to-b from-navy-850 to-navy-900 border border-white/10 hover:border-brand-orange/40 transition-all duration-300 shadow-xl group hover:-translate-y-1">
                       {/* Top Header */}
                       <div className="flex items-center justify-between mb-4">
                         <span className="lg:hidden font-mono text-xs font-bold text-brand-orange px-2.5 py-1 rounded-md bg-brand-orange/10 border border-brand-orange/20">

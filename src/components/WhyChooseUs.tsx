@@ -32,7 +32,7 @@ export const WhyChooseUs: React.FC = () => {
         {/* Split Screen Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Sticky Editorial Pitch */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32 space-y-8">
+          <div data-reveal className="lg:col-span-5 lg:sticky lg:top-32 space-y-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-850 border border-brand-orange/30 text-brand-orange text-xs font-mono uppercase tracking-widest mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -83,6 +83,7 @@ export const WhyChooseUs: React.FC = () => {
               return (
                 <div
                   key={item.id}
+                  data-reveal
                   className="group p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-navy-850 to-navy-900 border border-white/10 hover:border-brand-cyan/40 transition-all duration-300 hover:shadow-card-elevated hover:-translate-y-1 relative"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">

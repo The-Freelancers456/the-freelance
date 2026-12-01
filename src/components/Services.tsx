@@ -36,7 +36,7 @@ export const Services: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-8 border-b border-white/10">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-8 border-b border-white/10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-850 border border-brand-cyan/30 text-brand-cyan text-xs font-mono uppercase tracking-widest mb-4">
               <Sparkles className="w-3.5 h-3.5 text-brand-orange" />
@@ -61,6 +61,7 @@ export const Services: React.FC = () => {
             return (
               <div
                 key={service.id}
+                data-reveal
                 className="group relative rounded-3xl p-8 bg-gradient-to-b from-navy-850 to-navy-900 border border-white/10 hover:border-brand-orange/50 transition-all duration-300 flex flex-col justify-between hover:shadow-card-elevated hover:-translate-y-1.5"
               >
                 {/* Glow highlight on hover */}
@@ -152,8 +153,8 @@ export const Services: React.FC = () => {
 
       {/* Service Detailed Modal Drawer */}
       {selectedService && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-in fade-in">
-          <div className="relative w-full max-w-2xl rounded-3xl bg-navy-900 border border-brand-cyan/30 p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-fade-in">
+          <div className="animate-pop-in relative w-full max-w-2xl rounded-3xl bg-navy-900 border border-brand-cyan/30 p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
             {/* Close Button */}
             <button
               onClick={() => setSelectedService(null)}

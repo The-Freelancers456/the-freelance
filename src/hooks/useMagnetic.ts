@@ -11,6 +11,7 @@ export function useMagnetic<T extends HTMLElement = HTMLButtonElement>(strength:
     // Only apply on fine pointer devices (desktop mouse)
     const isTouch = window.matchMedia('(pointer: coarse)').matches
     if (isTouch) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect()

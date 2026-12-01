@@ -37,7 +37,7 @@ export const CallToAction: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Powerful Editorial Headline & Direct Contact CTAs */}
-          <div className="lg:col-span-6 space-y-8">
+          <div data-reveal className="lg:col-span-6 space-y-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-850 border border-brand-orange/30 text-brand-orange text-xs font-mono uppercase tracking-widest mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export const CallToAction: React.FC = () => {
           </div>
 
           {/* Right Column: Interactive Project Inquiry Form */}
-          <div className="lg:col-span-6">
+          <div data-reveal className="lg:col-span-6">
             <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-b from-navy-850 to-navy-900 border border-brand-cyan/25 shadow-2xl relative overflow-hidden">
               <h3 className="font-editorial text-2xl font-bold text-white mb-2">
                 Start Your Project
@@ -140,7 +140,7 @@ export const CallToAction: React.FC = () => {
               </p>
 
               {formSubmitted ? (
-                <div className="p-8 text-center rounded-2xl bg-navy-950 border border-emerald-500/30 space-y-4 animate-in fade-in">
+                <div className="p-8 text-center rounded-2xl bg-navy-950 border border-emerald-500/30 space-y-4 animate-pop-in">
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>

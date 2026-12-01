@@ -10,9 +10,12 @@ import { CallToAction } from './components/CallToAction'
 import { Footer } from './components/Footer'
 import { CustomCursor } from './components/CustomCursor'
 import { brandConfig } from './data/siteData'
+import { useScrollAnimations } from './hooks/useScrollAnimations'
 import { MessageSquare, ArrowUp } from 'lucide-react'
 
 export function App() {
+  useScrollAnimations()
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }

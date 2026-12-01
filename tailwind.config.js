@@ -60,6 +60,9 @@ export default {
         'fluid-hero': 'clamp(3.2rem, 8.5vw, 7.5rem)',
       },
       animation: {
+        'fade-in': 'fadeIn 0.25s ease-out both',
+        'pop-in': 'popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'slide-down': 'slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) both',
         'float-slow': 'float 7s ease-in-out infinite',
         'float-delayed': 'float 7s ease-in-out 3.5s infinite',
         'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
@@ -68,6 +71,18 @@ export default {
         'marquee-reverse': 'marqueeReverse 28s linear infinite',
       },
       keyframes: {
+        fadeIn: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        popIn: {
+          from: { opacity: '0', transform: 'translateY(16px) scale(0.96)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        slideDown: {
+          from: { opacity: '0', transform: 'translateY(-12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-14px)' },

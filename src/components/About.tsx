@@ -11,7 +11,7 @@ export const About: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-20">
+        <div data-reveal className="max-w-3xl mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-800/80 border border-brand-orange/30 text-brand-orange text-xs font-mono uppercase tracking-widest mb-4">
             <Compass className="w-3.5 h-3.5" />
             Who We Are & What We Do
@@ -26,7 +26,7 @@ export const About: React.FC = () => {
         </div>
 
         {/* Editorial Value Statement Banner */}
-        <div className="mb-20 rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-navy-850 to-navy-950 border border-brand-cyan/20 relative overflow-hidden shadow-2xl">
+        <div data-reveal className="mb-20 rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-navy-850 to-navy-950 border border-brand-cyan/20 relative overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 w-72 h-72 bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
@@ -82,7 +82,7 @@ export const About: React.FC = () => {
 
         {/* 6 Key Pillars / Methodological Capabilities */}
         <div className="mb-20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-white/10">
+          <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-4 border-b border-white/10">
             <div>
               <span className="text-xs uppercase font-mono text-brand-orange tracking-widest block mb-1">
                 The 6 Engineering Disciplines
@@ -100,6 +100,7 @@ export const About: React.FC = () => {
             {corePillars.map((pillar) => (
               <div
                 key={pillar.step}
+                data-reveal
                 className="group p-6 rounded-2xl bg-gradient-to-b from-navy-850 to-navy-900 border border-white/10 hover:border-brand-orange/40 transition-all duration-300 hover:shadow-card-elevated hover:-translate-y-1 relative"
               >
                 <div className="flex items-center justify-between mb-4">
@@ -122,7 +123,7 @@ export const About: React.FC = () => {
         </div>
 
         {/* Target Audience Spectrum Grid */}
-        <div className="rounded-3xl p-8 bg-navy-950/70 border border-navy-border">
+        <div data-reveal className="rounded-3xl p-8 bg-navy-950/70 border border-navy-border">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono uppercase tracking-widest text-brand-cyan block mb-2">
               Who We Serve
@@ -136,6 +137,7 @@ export const About: React.FC = () => {
             {targetAudienceSegments.map((seg, idx) => (
               <div
                 key={seg.label}
+                data-reveal
                 className="p-5 rounded-xl bg-navy-900/60 border border-white/5 hover:border-brand-cyan/30 transition-all flex flex-col justify-between"
               >
                 <div>
