@@ -1,20 +1,28 @@
 import React, { useState } from 'react'
 import { brandConfig } from '../data/siteData'
-import { MessageSquare, Mail, Phone, Send, Sparkles, CheckCircle2, ArrowRight, Linkedin } from 'lucide-react'
+import { MessageSquare, Mail, Phone, Send, Sparkles, CheckCircle2, ArrowRight, Linkedin, Loader2, AlertCircle } from 'lucide-react'
 import { useMagnetic } from '../hooks/useMagnetic'
 import { API_URL } from '../lib/api'
+
+const emptyForm = {
+  name: '',
+  email: '',
+  phone: '',
+  category: 'Final-Year Academic Project',
+  description: '',
+}
+
+const whatsappButtonClass =
+  'px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors'
+const secondaryButtonClass =
+  'px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-white/10 text-slate-200 text-sm font-medium transition-colors'
 
 export const CallToAction: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [saveStatus, setSaveStatus] = useState<'saving' | 'saved' | 'failed'>('saving')
-  const [whatsappLink, setWhatsappLink] = useState('')
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    category: 'Final-Year Academic Project',
-    description: '',
-  })
+  // Set once the visitor answers the "message us on WhatsApp?" question
+  const [whatsappChoice, setWhatsappChoice] = useState<'yes' | 'no' | null>(null)
+  const [formData, setFormData] = useState(emptyForm)
   const startBtnRef = useMagnetic<HTMLButtonElement>(0.3)
 
   const saveInquiry = async () => {
@@ -35,7 +43,13 @@ export const CallToAction: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Format a direct WhatsApp inquiry with their filled details
+    setWhatsappChoice(null)
+    setFormSubmitted(true)
+    saveInquiry()
+  }
+
+  // Opens WhatsApp with the visitor's details filled in
+  const openWhatsApp = () => {
     const text = `Hi THE FREELANCE,%0A%0AMy Name: ${encodeURIComponent(
       formData.name
     )}%0AEmail: ${encodeURIComponent(formData.email)}%0APhone: ${encodeURIComponent(
@@ -44,12 +58,12 @@ export const CallToAction: React.FC = () => {
       formData.description
     )}`
 
-    const url = `https://wa.me/919080234590?text=${text}`
-    // Open WhatsApp right away; browsers block pop-ups opened after a network wait
-    window.open(url, '_blank')
-    setWhatsappLink(url)
-    setFormSubmitted(true)
-    saveInquiry()
+    window.open(`https://wa.me/919080234590?text=${text}`, '_blank', 'noopener,noreferrer')
+  }
+
+  const startNewInquiry = () => {
+    setFormData(emptyForm)
+    setFormSubmitted(false)
   }
 
   return (
@@ -164,33 +178,93 @@ export const CallToAction: React.FC = () => {
 
               {formSubmitted ? (
                 <div className="p-8 text-center rounded-2xl bg-navy-950 border border-emerald-500/30 space-y-4 animate-pop-in">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
-                    <CheckCircle2 className="w-6 h-6" />
+                  <div
+                    className={`w-12 h-12 rounded-full mx-auto flex items-center justify-center ${
+                      saveStatus === 'failed'
+                        ? 'bg-brand-orange/20 text-brand-orange'
+                        : 'bg-emerald-500/20 text-emerald-400'
+                    }`}
+                  >
+                    {saveStatus === 'saving' && <Loader2 className="w-6 h-6 animate-spin" />}
+                    {saveStatus === 'saved' && <CheckCircle2 className="w-6 h-6" />}
+                    {saveStatus === 'failed' && <AlertCircle className="w-6 h-6" />}
                   </div>
-                  <h4 className="text-lg font-bold text-white">
-                    {saveStatus === 'saving' && 'Sending your details...'}
-                    {saveStatus === 'saved' && 'Details received!'}
-                    {saveStatus === 'failed' && 'Please send your details on WhatsApp'}
-                  </h4>
-                  <p aria-live="polite" className="text-xs sm:text-sm text-slate-300">
-                    {saveStatus === 'failed'
-                      ? 'We could not save your details on our server. Press Send in WhatsApp so our team receives them.'
-                      : 'You can also press Send in the WhatsApp chat to talk with our engineering team directly.'}
-                  </p>
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-sm font-semibold text-emerald-400 underline"
-                  >
-                    Open WhatsApp
-                  </a>
-                  <button
-                    onClick={() => setFormSubmitted(false)}
-                    className="text-xs text-brand-cyan underline"
-                  >
-                    Submit another inquiry
-                  </button>
+
+                  <div aria-live="polite" className="space-y-2">
+                    {saveStatus === 'saving' && (
+                      <>
+                        <h4 className="text-lg font-bold text-white">Sending your details...</h4>
+                        <p className="text-xs sm:text-sm text-slate-300">
+                          Please wait. This can take up to a minute.
+                        </p>
+                      </>
+                    )}
+                    {saveStatus === 'saved' && (
+                      <>
+                        <h4 className="text-lg font-bold text-white">Your details have been sent!</h4>
+                        <p className="text-xs sm:text-sm text-slate-300">
+                          {whatsappChoice === null && 'Do you want to message us on WhatsApp too?'}
+                          {whatsappChoice === 'yes' && 'Press Send in WhatsApp to start chatting with our team.'}
+                          {whatsappChoice === 'no' && 'Thank you! Our team will contact you soon.'}
+                        </p>
+                      </>
+                    )}
+                    {saveStatus === 'failed' && (
+                      <>
+                        <h4 className="text-lg font-bold text-white">We couldn't send your details</h4>
+                        <p className="text-xs sm:text-sm text-slate-300">
+                          Please try again, or send them to us on WhatsApp.
+                        </p>
+                      </>
+                    )}
+                  </div>
+
+                  {saveStatus === 'saved' && whatsappChoice === null && (
+                    <div className="flex flex-col sm:flex-row justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          openWhatsApp()
+                          setWhatsappChoice('yes')
+                        }}
+                        className={whatsappButtonClass}
+                      >
+                        <MessageSquare className="w-4 h-4" />
+                        Yes, message on WhatsApp
+                      </button>
+                      <button type="button" onClick={() => setWhatsappChoice('no')} className={secondaryButtonClass}>
+                        No, thanks
+                      </button>
+                    </div>
+                  )}
+
+                  {saveStatus === 'failed' && (
+                    <div className="flex flex-col sm:flex-row justify-center gap-3">
+                      <button type="button" onClick={openWhatsApp} className={whatsappButtonClass}>
+                        <MessageSquare className="w-4 h-4" />
+                        Send on WhatsApp
+                      </button>
+                      <button type="button" onClick={saveInquiry} className={secondaryButtonClass}>
+                        Try again
+                      </button>
+                    </div>
+                  )}
+
+                  {saveStatus === 'saved' && whatsappChoice !== null && (
+                    <button type="button" onClick={startNewInquiry} className="text-xs text-brand-cyan underline">
+                      Submit another inquiry
+                    </button>
+                  )}
+
+                  {saveStatus === 'failed' && (
+                    <button
+                      type="button"
+                      onClick={() => setFormSubmitted(false)}
+                      className="text-xs text-brand-cyan underline"
+                    >
+                      Edit my details
+                    </button>
+                  )}
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
