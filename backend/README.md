@@ -6,6 +6,7 @@ Saves "Start Your Project" submissions to PostgreSQL.
 |--------|------------------|-------------------------------------|
 | POST   | `/api/inquiries` | Public (10 per 15 minutes per IP)   |
 | GET    | `/api/inquiries` | `Authorization: Bearer <ADMIN_PASSWORD>`, newest 1000 |
+| POST   | `/api/inquiries/delete` | `Authorization: Bearer <ADMIN_PASSWORD>`, body `{"ids": [1, 2]}` (max 1000), permanent |
 | GET    | `/api/health`    | Public                              |
 
 The `project_inquiries` table is created on startup if it does not exist.

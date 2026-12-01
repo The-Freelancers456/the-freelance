@@ -34,6 +34,9 @@ export function createApp({ adminPassword, allowedOrigins }) {
     next()
   }
 
+  // Shared by all admin routes. Only failed attempts count, to slow down password guessing.
+  const adminLimiter = limiter(10, { skipSuccessfulRequests: true })
+
   app.get('/api/health', (_req, res) => res.json({ ok: true }))
 
   // Public: save a "Start Your Project" submission
@@ -63,11 +66,10 @@ export function createApp({ adminPassword, allowedOrigins }) {
     }
   })
 
-  // Admin only: list submissions, newest first.
-  // Only failed attempts count towards the limit, to slow down password guessing.
+  // Admin only: list submissions, newest first
   app.get(
     '/api/inquiries',
-    limiter(10, { skipSuccessfulRequests: true }),
+    adminLimiter,
     requireAdmin,
     async (_req, res, next) => {
       try {
@@ -81,6 +83,26 @@ export function createApp({ adminPassword, allowedOrigins }) {
       }
     }
   )
+
+  // Admin only: permanently delete the listed submissions (one or many).
+  // There is deliberately no "delete everything" request, so entries the admin
+  // has not loaded can't be removed.
+  app.post('/api/inquiries/delete', adminLimiter, requireAdmin, async (req, res, next) => {
+    try {
+      const ids = req.body?.ids
+      const isId = (id) => Number.isInteger(id) && id > 0 && id <= 2147483647
+      if (!Array.isArray(ids) || !ids.length || ids.length > 1000 || !ids.every(isId)) {
+        return res.status(400).json({ error: 'Invalid list of entries.' })
+      }
+      const { rowCount } = await pool.query(
+        'DELETE FROM project_inquiries WHERE id = ANY($1::int[])',
+        [ids]
+      )
+      res.json({ deleted: rowCount })
+    } catch (err) {
+      next(err)
+    }
+  })
 
   app.use((err, _req, res, _next) => {
     const status = err.status && err.status < 500 ? err.status : 500
