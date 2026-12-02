@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { brandConfig, navigationItems, servicesData, featuredProjects } from '../data/siteData'
-import { Github, Linkedin, MessageSquare, Mail, ArrowUpRight, Sparkles, MapPin, Clock } from 'lucide-react'
+import { Linkedin, MessageSquare, Mail, ArrowUpRight, Sparkles, MapPin, Clock } from 'lucide-react'
 
 export const Footer: React.FC = () => {
   const [istTime, setIstTime] = useState('')
@@ -138,15 +138,6 @@ export const Footer: React.FC = () => {
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>{brandConfig.email}</span>
-              </a>
-              <a
-                href={brandConfig.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-slate-300 hover:text-white"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub: @The-Freelancers456</span>
               </a>
               <a
                 href={brandConfig.linkedinUrl}

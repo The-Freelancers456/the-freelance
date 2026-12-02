@@ -1,0 +1,18 @@
+# Pings the Render backend every 10 minutes so it never goes to sleep.
+# Optional: set an Actions variable BACKEND_URL to override the default URL below.
+name: Keep backend awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /api/health
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL || 'https://the-freelance-backend.onrender.com' }}
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 --max-time 60 "${BACKEND_URL%/}/api/health"

@@ -14,7 +14,7 @@ export interface ProjectData {
   keyFeatures: string[]
   outcome: string
   metrics: { label: string; value: string }[]
-  accentColor: 'orange' | 'cyan'
+  accentColor: 'orange' | 'cyan' | 'emerald'
   mockupType: 'desktop' | 'dual'
 }
 

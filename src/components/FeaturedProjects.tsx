@@ -3,7 +3,6 @@ import { featuredProjects, brandConfig } from '../data/siteData'
 import { ProjectData } from '../types'
 import {
   ExternalLink,
-  Github,
   CheckCircle2,
   Sparkles,
   TrendingUp,
@@ -130,29 +129,7 @@ export const FeaturedProjects: React.FC = () => {
 
                 {/* Case Study CTAs */}
                 <div className="flex flex-wrap items-center gap-4 pt-4">
-                  {featuredProjects[0].liveUrl && (
-                    <a
-                      href={featuredProjects[0].liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-6 py-3 rounded-xl bg-brand-orange hover:bg-brand-orange-light text-white font-semibold text-sm shadow-orange-glow flex items-center gap-2 group transition-all"
-                    >
-                      <span>Visit Live Platform</span>
-                      <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </a>
-                  )}
 
-                  {featuredProjects[0].githubUrl && (
-                    <a
-                      href={featuredProjects[0].githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-750 text-slate-300 hover:text-white border border-white/10 text-sm font-medium flex items-center gap-2 transition-colors"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span>View GitHub Code</span>
-                    </a>
-                  )}
 
                   <button
                     onClick={() => setActiveCaseStudy(featuredProjects[0])}
@@ -189,7 +166,7 @@ export const FeaturedProjects: React.FC = () => {
                       <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                         <div className="flex items-center gap-2">
                           <div className="w-6 h-6 rounded-md bg-[#FF5A1F] flex items-center justify-center text-white font-bold text-xs">
-                            P1
+                            RC
                           </div>
                           <span className="font-bold text-white text-sm tracking-wider font-sans">
                             CREATOR MANAGEMENT PLATFORM
@@ -297,7 +274,7 @@ export const FeaturedProjects: React.FC = () => {
                       {/* Top Bar inside mockup */}
                       <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                         <span className="font-bold text-white text-sm tracking-wider font-mono">
-                          PROJECT 02 // MOTION
+                          MOTION SHOWCASE
                         </span>
                         <div className="flex items-center gap-3 text-[11px] font-mono text-slate-400">
                           <span>About</span>
@@ -411,29 +388,7 @@ export const FeaturedProjects: React.FC = () => {
 
                 {/* Case Study CTAs */}
                 <div className="flex flex-wrap items-center gap-4 pt-4">
-                  {featuredProjects[1].liveUrl && (
-                    <a
-                      href={featuredProjects[1].liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-6 py-3 rounded-xl bg-brand-cyan hover:bg-brand-cyan-light text-navy-950 font-semibold text-sm shadow-cyan-glow flex items-center gap-2 group transition-all"
-                    >
-                      <span>Visit Live Showcase</span>
-                      <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </a>
-                  )}
 
-                  {featuredProjects[1].githubUrl && (
-                    <a
-                      href={featuredProjects[1].githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-750 text-slate-300 hover:text-white border border-white/10 text-sm font-medium flex items-center gap-2 transition-colors"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span>View GitHub Code</span>
-                    </a>
-                  )}
 
                   <button
                     onClick={() => setActiveCaseStudy(featuredProjects[1])}
@@ -450,11 +405,11 @@ export const FeaturedProjects: React.FC = () => {
 
         {/* Project 3 Case Study: College Engineering Project */}
         {featuredProjects[2] && (
-          <div data-reveal className="rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-brand-orange/30 shadow-2xl relative overflow-hidden group">
+          <div data-reveal className="rounded-3xl p-6 sm:p-10 lg:p-14 bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 border border-emerald-400/30 shadow-2xl relative overflow-hidden group">
             {/* Top ambient tag */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-full bg-brand-orange/20 text-brand-orange text-xs font-mono font-semibold flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-400 text-xs font-mono font-semibold flex items-center gap-1.5">
                   <GraduationCap className="w-3.5 h-3.5" />
                   COLLEGE PROJECT // 03
                 </span>
@@ -471,12 +426,12 @@ export const FeaturedProjects: React.FC = () => {
             {/* Asymmetric Split Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Column: Description, Problem & Solution */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="lg:col-span-6 space-y-6 order-1 lg:order-2">
                 <div>
                   <h3 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-2">
                     {featuredProjects[2].title}
                   </h3>
-                  <p className="text-sm font-mono text-brand-orange">
+                  <p className="text-sm font-mono text-emerald-400">
                     {featuredProjects[2].subtitle}
                   </p>
                 </div>
@@ -527,7 +482,7 @@ export const FeaturedProjects: React.FC = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                   {featuredProjects[2].metrics.map((m) => (
                     <div key={m.label} className="p-3 rounded-xl bg-navy-950/90 border border-white/5 text-center">
-                      <div className="text-lg sm:text-xl font-bold font-mono text-brand-orange">
+                      <div className="text-lg sm:text-xl font-bold font-mono text-emerald-400">
                         {m.value}
                       </div>
                       <div className="text-[10px] text-slate-400 font-mono uppercase tracking-wider">
@@ -541,7 +496,7 @@ export const FeaturedProjects: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-4 pt-4">
                   <a
                     href="#contact"
-                    className="px-6 py-3 rounded-xl bg-brand-orange hover:bg-brand-orange-light text-white font-semibold text-sm shadow-orange-glow flex items-center gap-2 group transition-all"
+                    className="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-navy-950 font-semibold text-sm shadow-[0_0_35px_-5px_rgba(52,211,153,0.4)] flex items-center gap-2 group transition-all"
                   >
                     <span>Request College Project Guidance</span>
                     <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -558,8 +513,8 @@ export const FeaturedProjects: React.FC = () => {
               </div>
 
               {/* Right Column: High-Fidelity IoT & AI Dashboard Mockup */}
-              <div className="lg:col-span-6">
-                <div className="relative rounded-2xl bg-navy-950 border border-brand-orange/30 shadow-2xl overflow-hidden group-hover:border-brand-orange/60 transition-colors">
+              <div className="lg:col-span-6 order-2 lg:order-1">
+                <div className="relative rounded-2xl bg-navy-950 border border-emerald-400/30 shadow-2xl overflow-hidden group-hover:border-emerald-400/60 transition-colors">
                   {/* Browser Top Bar */}
                   <div className="px-4 py-3 bg-navy-900 border-b border-white/10 flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
@@ -570,7 +525,7 @@ export const FeaturedProjects: React.FC = () => {
                     <div className="px-4 py-1 rounded-md bg-navy-950 border border-white/5 text-[11px] font-mono text-slate-400 max-w-xs truncate">
                       https://academic-iot-health.edu/vitals
                     </div>
-                    <div className="text-[10px] font-mono text-brand-orange flex items-center gap-1">
+                    <div className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
                       <Cpu className="w-3 h-3" />
                       <span>ESP32 • TensorFlow</span>
                     </div>
@@ -582,8 +537,8 @@ export const FeaturedProjects: React.FC = () => {
                       {/* Top Bar inside mockup */}
                       <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-md bg-brand-orange flex items-center justify-center text-white font-bold text-xs">
-                            P3
+                          <div className="w-6 h-6 rounded-md bg-emerald-400 flex items-center justify-center text-white font-bold text-xs">
+                            VS
                           </div>
                           <span className="font-bold text-white text-sm tracking-wider font-mono">
                             IoT BIOMEDICAL AI PLATFORM
@@ -637,7 +592,7 @@ export const FeaturedProjects: React.FC = () => {
                     {/* Mockup Bottom Bar */}
                     <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
                       <span>Plagiarism: &lt; 5% Verified</span>
-                      <span className="text-brand-orange">100% Viva Voce Ready</span>
+                      <span className="text-emerald-400">100% Viva Voce Ready</span>
                     </div>
                   </div>
                 </div>
@@ -723,17 +678,6 @@ export const FeaturedProjects: React.FC = () => {
                 </a>
               )}
 
-              {activeCaseStudy.githubUrl && (
-                <a
-                  href={activeCaseStudy.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-xl bg-navy-800 text-slate-200 hover:text-white text-sm font-medium flex items-center gap-2"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>Repository</span>
-                </a>
-              )}
 
               <button
                 onClick={() => setActiveCaseStudy(null)}

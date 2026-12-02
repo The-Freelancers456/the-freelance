@@ -42,9 +42,9 @@ export default {
         },
       },
       fontFamily: {
-        heading: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        editorial: ['Syne', 'Plus Jakarta Sans', 'sans-serif'],
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        heading: ['Space Grotesk', 'Manrope', 'sans-serif'],
+        editorial: ['Space Grotesk', 'Manrope', 'sans-serif'],
+        sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       fontSize: {

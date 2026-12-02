@@ -177,13 +177,11 @@ export const servicesData: ServiceData[] = [
 export const featuredProjects: ProjectData[] = [
   {
     id: 'project-1',
-    title: 'Project 1',
+    title: 'RClashers Media',
     subtitle: 'Influencer Marketing & Creator Management Platform',
     category: 'Commercial Web Platform & Motion Experience',
     year: '2026',
     client: 'Commercial Client',
-    liveUrl: 'https://rclashers.com',
-    githubUrl: 'https://github.com/The-Freelancers456/rclashers-media',
     description:
       'A high-impact, cinematic digital agency web platform engineered for modern influencer marketing and talent management operations. Built to showcase 450+ delivered brand campaigns, manage over 380 exclusive creators, and streamline brand partnerships with an advance payout model.',
     problemStatement:
@@ -221,13 +219,11 @@ export const featuredProjects: ProjectData[] = [
   },
   {
     id: 'project-2',
-    title: 'Project 2',
+    title: 'Motion Showcase',
     subtitle: 'Interactive Creative Agency & Motion Experience Portfolio',
     category: 'Motion Design & Advanced Creative Engineering',
     year: '2026',
     client: 'Creative Demonstration Showcase',
-    liveUrl: 'https://demo2-kappa-ten.vercel.app',
-    githubUrl: 'https://github.com/The-Freelancers456/demo2',
     description:
       'An award-winning interactive portfolio showcase built to push the boundaries of modern creative frontend engineering. Featuring React 19, Tailwind CSS 4, and GSAP ScrollTrigger orchestration, demonstrating how high-end visual choreography and accessibility co-exist seamlessly.',
     problemStatement:
@@ -265,7 +261,7 @@ export const featuredProjects: ProjectData[] = [
   },
   {
     id: 'project-3',
-    title: 'Project 3',
+    title: 'VitalSense AI',
     subtitle: 'Autonomous IoT & Machine Learning Biomedical Monitoring Platform',
     category: 'College Project & Final-Year Engineering Implementation',
     year: '2026',
@@ -303,7 +299,7 @@ export const featuredProjects: ProjectData[] = [
       { label: 'Plagiarism Compliance', value: '< 5% Safe' },
       { label: 'Full Deliverables', value: 'Code+IEEE' },
     ],
-    accentColor: 'orange',
+    accentColor: 'emerald',
     mockupType: 'desktop',
   },
 ]
