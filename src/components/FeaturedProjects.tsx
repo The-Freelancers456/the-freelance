@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { featuredProjects, brandConfig } from '../data/siteData'
 import { ProjectData } from '../types'
+import { PortfolioShowcase } from './PortfolioShowcase'
 import {
   ExternalLink,
   CheckCircle2,
@@ -600,6 +601,9 @@ export const FeaturedProjects: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* More Projects grid */}
+        <PortfolioShowcase />
       </div>
 
       {/* Case Study Modal Deep-Dive */}

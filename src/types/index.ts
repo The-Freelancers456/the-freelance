@@ -47,3 +47,18 @@ export interface WhyChooseItem {
   iconName: string
   highlight: string
 }
+
+export type PortfolioGroup = 'Websites' | 'Commerce & Booking' | 'Business Systems'
+
+export interface PortfolioProject {
+  id: string
+  category: string
+  title: string
+  group: PortfolioGroup
+  description: string
+  technologies: string[]
+  highlights: string[]
+  features: string[]
+  iconName: string
+  accentColor: 'orange' | 'cyan' | 'emerald'
+}
