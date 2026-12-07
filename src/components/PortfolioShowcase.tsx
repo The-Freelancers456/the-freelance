@@ -2,14 +2,14 @@ import React, { useState } from 'react'
 import {
   Globe, ShoppingBag, Building2, CalendarCheck, Armchair, Camera, Smartphone,
   Warehouse, Wallet, Users, Dumbbell, Boxes, Contact, LayoutDashboard, Stethoscope,
-  CheckCircle2, LucideIcon,
+  LayoutTemplate, CheckCircle2, LucideIcon,
 } from 'lucide-react'
 import { portfolioProjects } from '../data/siteData'
 import { PortfolioGroup } from '../types'
 
 const icons: Record<string, LucideIcon> = {
   Globe, ShoppingBag, Building2, CalendarCheck, Armchair, Camera, Smartphone,
-  Warehouse, Wallet, Users, Dumbbell, Boxes, Contact, LayoutDashboard, Stethoscope,
+  Warehouse, Wallet, Users, Dumbbell, Boxes, Contact, LayoutDashboard, Stethoscope, LayoutTemplate,
 }
 
 const accent = {

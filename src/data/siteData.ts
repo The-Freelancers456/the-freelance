@@ -485,6 +485,18 @@ export const portfolioProjects: PortfolioProject[] = [
     iconName: 'Stethoscope',
     accentColor: 'emerald',
   },
+  {
+    id: 'portfolio-16',
+    category: 'WordPress',
+    title: 'WordPress Business Website',
+    description: 'A WordPress website that business owners can update themselves, with editable pages, a blog and enquiry forms, no coding needed.',
+    technologies: ['WordPress', 'PHP', 'MySQL', 'Elementor'],
+    highlights: ['Custom responsive theme with drag-and-drop editing', 'Blog and page management from the WordPress dashboard', 'Enquiry forms, SEO setup and security hardening'],
+    group: 'Websites',
+    features: ['Custom Theme', 'CMS', 'Blog', 'Forms', 'SEO'],
+    iconName: 'LayoutTemplate',
+    accentColor: 'cyan',
+  },
 ]
 
 export const developmentProcess: ProcessStep[] = [
